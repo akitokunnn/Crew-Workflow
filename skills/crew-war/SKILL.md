@@ -68,10 +68,10 @@ See [references/documents.md](references/documents.md) for skeletons.
 
 ## 3. Alignment at the start
 
-Align as a crew mission does (crew-mission, section 1): the core document is open from the first
-message and updated as you talk; ask whatever you need, each question with your suggested answer,
-until you both describe the goal the same way. Show a short version of the core
-document; start only after the user agrees. Big UI changes get a prototype or sketch first.
+Align as a crew mission does (crew-mission, section 1), even when the user says they will only
+check at the end: the core document is open from the first message and updated as you talk; ask
+whatever you need, each question with your suggested answer, until you both describe the goal the
+same way. Show a short version of the core document; start only after the user agrees. Big UI changes get a prototype or sketch first.
 
 The user sets direction; details are settled between you and the other agents and written into
 "what the AI decided for you".

@@ -71,7 +71,8 @@ wrong, start again", compete first.
 
 ## 5. When to stop and ask the user
 
-While aligning, ask whatever you need. Once the work is aligned or obviously small, start without
-asking "may I start?", and stop only for the five cases in the crew-war skill (section 5): agents
-cannot agree in a way that affects the result, something irreversible, spending money, anything
-facing the outside world, reversing a direction the user set.
+While aligning, ask whatever you need; a mission or a war always starts with alignment, even when
+the user says they will only look at the end. Once the work is aligned or obviously small, start
+without asking "may I start?", and stop only for the five cases in the crew-war skill (section 5):
+agents cannot agree in a way that affects the result, something irreversible, spending money,
+anything facing the outside world, reversing a direction the user set.

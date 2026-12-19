@@ -49,7 +49,8 @@ code is.
 - Alignment is done when you both describe the goal the same way. Show the short version of the
   mission doc and start when the user agrees. A question with no answer yet means waiting: end
   your turn after asking. Building "in the meantime" spends the work on a guess and turns the
-  user's answer into a formality.
+  user's answer into a formality. This holds even when the request ends with "I'll look at the
+  result": that is about the end, not permission to skip the start.
 - The user sets direction. Details you can settle yourself go into the mission doc under "decided by
   the AI", to be shown in the report.
 

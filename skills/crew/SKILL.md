@@ -22,6 +22,12 @@ Start from the smallest that fits. Most requests are solo; delegating has a cost
 re-reads everything, and its report is one more thing to read). Inside a mission or a war, each
 stage or block is usually run as a duo.
 
+**When "good" is judged by eye** (visuals, animation, staging, feel, game content), parallel blocks
+and pass/fail checks make work that runs, not work that looks right. Build the systems underneath
+any way that fits, but do the look itself one small slice at a time, each brought to finished
+quality before the next; see "When good is judged by eye" in
+[crew-war](../crew-war/SKILL.md) section 4.
+
 ## 2. Pick the means
 
 | Means | What it is | Use when |

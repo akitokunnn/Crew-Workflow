@@ -23,7 +23,8 @@ This skill does not repeat them; it adds what a team needs on top.
 | War room | hours to days, several blocks | The full flow below |
 
 Ask yourself honestly whether it needs several leaders. If not, suggest running it as a crew
-mission; if the user still wants a war room, run one.
+mission; if the user still wants a war room, run one. If most of the work is judged by eye, read
+"When good is judged by eye" in section 4 before choosing.
 
 ## 1. Roles
 
@@ -99,6 +100,21 @@ Keep the scope to what can be polished. The amount of UI detail grows with the n
 points and states: every new entry point is more to walk through, more names to keep consistent,
 more feel to tune. While what exists is still rough, polish it instead of adding entry points; when
 unsure, do one thing fewer and do the rest well.
+
+**When "good" is judged by eye** (visuals, animation, staging, feel, game content), a crew war's
+strengths do not carry over. Pass/fail checks and parallel agents make code that works, not code
+that looks right, and every agent will optimize for whatever the acceptance checks measure. So:
+- Use the crew war for the systems and pipelines underneath. Do the look itself in small slices,
+  one at a time (a crew mission per slice suits), each brought to finished quality before the next
+  starts. Do not lay placeholders across the whole scope and hope to polish later: the user sees a
+  heap of rough parts, and nothing reaches the bar.
+- Each slice starts from a concrete reference (frames from the source, the user's own earlier work)
+  and ends with a side-by-side image or short clip against it. Automated checks only prove that
+  nothing broke; whether it is good is decided by that comparison and the user's eye.
+- The user sees each slice early, while it can still change direction, not only at the end. When the
+  user says a look is bad, stop and re-align on the reference; do not patch around it.
+- The lead personally looks at every slice's frames before showing the user. AI reviewers judging
+  screenshots against a plan pass things a person laughs at.
 
 ## 5. Building
 

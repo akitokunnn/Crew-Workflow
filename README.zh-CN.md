@@ -17,8 +17,8 @@
 
 <p align="center">
   <a href="#安装">安装</a> ·
-  <a href="#三档活">三档活</a> ·
-  <a href="#三个技能">技能</a> ·
+  <a href="#四种做法">四种做法</a> ·
+  <a href="#技能">技能</a> ·
   <a href="#示例">示例</a> ·
   <a href="#常见问题">常见问题</a> ·
   <a href="README.md">English</a>
@@ -57,8 +57,8 @@ cp -r ~/Crew-Workflow/skills/* ~/.agents/skills/
 
 | 客户端 | 项目范围 | 个人范围 | 调用 |
 |---|---|---|---|
-| Claude Code | `.claude/skills/<技能>` | `~/.claude/skills/<技能>` | `/crew`、`/crew-mission`、`/crew-war`、`/dispatch`，或直接描述要做的事 |
-| Codex | `.agents/skills/<技能>` | `~/.agents/skills/<技能>` | `$crew`、`$crew-mission`、`$crew-war`、`$dispatch`，或直接描述要做的事 |
+| Claude Code | `.claude/skills/<技能>` | `~/.claude/skills/<技能>` | `/crew`、`/crew-solo`、`/crew-duo`、`/crew-mission`、`/crew-war`、`/dispatch`，或直接描述要做的事 |
+| Codex | `.agents/skills/<技能>` | `~/.agents/skills/<技能>` | `$crew`、`$crew-solo`、`$crew-duo`、`$crew-mission`、`$crew-war`、`$dispatch`，或直接描述要做的事 |
 
 想用 `git pull` 直接更新，就改用软链接（`ln -s`）。Windows 上用资源管理器或 `Copy-Item -Recurse`
 复制。删掉文件夹就是卸载。各客户端从哪里加载技能，见
@@ -69,32 +69,44 @@ cp -r ~/Crew-Workflow/skills/* ~/.agents/skills/
 以及至少一个已登录的执行方 CLI：[Codex](https://github.com/openai/codex)、
 [Gemini CLI](https://github.com/google-gemini/gemini-cli) 或 [Claude Code](https://code.claude.com/docs)。
 
-## 三档活
+## 四种做法
 
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/images/tiers-zh-dark.svg">
-    <img src="docs/images/tiers-zh-light.svg" width="900" alt="三档活。小事直接做：一个问题、一处小改，或已经在对话里一点点对齐过的活。Crew-mission：一件值得写下来的事；开任务文档对齐、推进、复核、原样交付，你通过后收尾。作战室：多块并行的大活；对齐、规划、每块一个 Leader、验收员和看门狗、终审。dispatch 在后两档里派活。">
-  </picture>
-</p>
+AI 先读 `crew`，挑最小的那种做法，用一句话告诉你选了哪种；你说了算。大多数请求都是 solo：派出去意味着
+新开一个 AI 从头读一遍，你还要多看一份报告。
 
-AI 先定档位，用一句话告诉你选了哪档；你说了算。
-
-| 档位 | 什么时候选 | 你要做的 |
+| 做法 | 什么时候选 | 你要做的 |
 |---|---|---|
-| **小事直接做** | 一个问题、一处小改，或你已经在对话里和 AI 一点点对齐过的活 | 提问，看结果：干了什么、修好没、测得怎样、做完没 |
-| **Crew-mission** | 一件值得写下来的事：一个功能、一个难缠的 bug、重做一个模块 | 开头对齐，结尾试用并点通过 |
-| **作战室** | 好几块要各自有 Leader、并行跑几小时到几天的大活 | 同上；中间只有五种情况会找你 |
+| **Solo** | 一个问题、查东西、配置、改一两个文件：几分钟，不用单独分支，不需要第二个人看 | 提问，看结果 |
+| **Duo** | 派出去的一件明确的活：一个 AI 主做，另一个没参与的审核。方向还没定时，先让两个各出一版，领头比较 | 看结果；领头验收、关单。会定你方向的选择，带推荐来问你 |
+| **Crew-mission** | 一件值得写下来、分阶段做的事：一个功能、一个难缠的 bug、重做一个模块 | 开头对齐，结尾试用并点通过 |
+| **Crew-war** | 好几块要各自有 Leader、并行跑几小时到几天的大活 | 同上；中间只有五种情况会找你 |
 
-## 三个技能
+mission 和 war 里的每个阶段、每一块，通常也按 duo 来做。对齐好的（或明显很小的）活，AI 直接开工，
+不问"可以开工吗"；任务书写给 AI 看，给你看的是一段简短的人话，关键步骤一笔带过也不漏。
+
+## 技能
+
+### crew：总览
+
+入口。写清哪种做法合适、用什么手段派（默认用应用自带的 worker；直接起命令行 AI 用 `dispatch`；
+大面积翻资料用会话里的子代理；活归别的常驻 agent 管就交给它）、按活挑模型、怎么分 duo 和竞争、什么时候停下来问你。
+
+### crew-solo：直接做
+
+和你对话的会话自己做，像你一样检查（跑一下、打开看、看截图），然后自己关单。做着发现比想的大，就升到 duo 或 mission，并说一声。
+
+### crew-duo：一个主做，一个审核
+
+怎么分：做错了是"改一改"，就一个主做、另一个（最好换个模型）只读审真问题，主做修完，复审只看那几条。
+做错了是"整条路走错、全部重来"，就先让两个各出一版，领头比较，挑定之后再按主做加审核。领头关单前自己复跑。
 
 ### crew-mission：一个会话负责一件事
 
 你只和一个会话说话。一开始对齐，它就开一份**任务文档**，边聊边更新：你原话里的愿景、不能偏离的主轴、
 已经定下的、明确不要的。该问的它都会问，每个都带建议答案，直到你们对目标的说法一致；你同意了才开工。
 
-之后一口气做完。**进度文档**记下每个阶段的完成时间和产物。长活按性质派给执行方：所在的应用自带外派机制就优先用它，否则走 `dispatch`；
-会话自己复跑一切，稍大的改动再请一个没参与的 AI 独立审一遍。
+之后一口气做完。**进度文档**记下每个阶段的完成时间和产物；任务文档里还有一栏**发现**（已确认、待验证、试过的和结果），
+每份任务书都指向它。每个阶段按 duo 做：应用自带外派机制就优先用它，否则走 `dispatch`；会话自己复跑一切。
 
 检查做完（自测、独立审查、改了 AI 行为的再真跑一次）就原样交给你，先不合并，附一份为这件事定制的**报告**：
 结论先行，写清 AI 替你定了什么、怎么测的、在哪打开就能试。手测清单只列 AI 自己测不了的，
@@ -127,9 +139,9 @@ git 不用你操心。你只看到三种状态：做着、待你验收、已完�
 
 ### dispatch：执行方说“做完了”，要核对过才算
 
-另外两个技能都靠 `dispatch` 派活，而且不需要你在场：和你对齐过的主会话（或它手下的 Leader）照着对齐好的文档干，
+`dispatch` 用来直接起命令行 AI，适合应用没有自带 worker、或跑不了想要的那个 AI 的时候，而且不需要你在场：和你对齐过的主会话（或它手下的 Leader）照着对齐好的文档干，
 拿不准的去问主会话，不来问你。派活的会话写一份任务书（目标直接引用任务文档、编号的范围、红线、
-编码原则），在后台启动执行方，没亲自复跑过的一律不收。唯一直接问你的是第一次用时：它会探测本机装了哪些执行方 CLI，
+编码原则），在后台启动执行方，没亲自复跑过的一律不收。命令行 AI 没有应用给的固定开头，所以任务书里还要写清怎么汇报、共享记录在哪。唯一直接问你的是第一次用时：它会探测本机装了哪些执行方 CLI，
 问你一次各类活交给谁，包括真 AI 实测用的便宜模型和中档模型各一个。
 
 | 执行方 | 启动脚本 | 典型的活 | 说明 |
@@ -179,8 +191,10 @@ python3 ~/.claude/skills/dispatch/scripts/run_claude.py \
 
 | 你说 | 会发生什么 |
 |---|---|
+| *“把这个仓库的编辑器设置改成保存时自动格式化。”* | Solo：会话里直接做完，不写任务书，不派 worker |
+| *“同步服务里那个时好时坏的重试，开个分支修掉，找人检查一下。”* | Duo：一个修、一个审，领头复跑测试后关单 |
 | *“报表页加个导出 CSV，交给你做到底，我最后看结果。”* | Crew-mission：问几个问题，开任务文档，最后交给你试用和一份报告 |
-| *“用作战室做：待办应用加共享清单，一边改了另一边几秒内看到，离线输入的不丢。”* | 作战室：对齐、规划、每块一个 Leader |
+| *“按 crew-war 做：待办应用加共享清单，一边改了另一边几秒内看到，离线输入的不丢。”* | Crew-war：对齐、规划、每块一个 Leader |
 | *“派给 Codex：把全仓的 `getUser` 改名成 `fetchUser`，跑一遍测试。”* | 一份任务书、一次执行，核对过才告诉你做完了 |
 
 [`examples/`](examples/README.md) 里有冒烟任务书，以及一个虚构小作战室的几份文档。
@@ -209,7 +223,7 @@ python3 ~/.claude/skills/dispatch/scripts/run_claude.py \
 第一次用时你定。大原则：死板的长活给稳定、便宜一些的模型；难的、要创意的给手上最强的。技能里不写死模型名。
 
 **什么时候算“做完”？**
-小事，AI 做完就算，它自己合并、推送。Crew-mission 和作战室，只有你点通过才算；在那之前工作原样放着不合并，报告里写着在哪能试；不满意就说一句，它接着改。
+Solo 和 duo，AI 做完并检查过就算，它自己合并、推送。Crew-mission 和 crew-war，只有你点通过才算；在那之前工作原样放着不合并，报告里写着在哪能试；不满意就说一句，它接着改。
 
 **我的 git 会变成什么样？**
 你不用看。大仓库默认在主工作区开一个短命分支，一件件做；只有必须同时改代码才开 worktree，放在项目里被忽略的临时文件夹下。
@@ -222,16 +236,19 @@ python3 ~/.claude/skills/dispatch/scripts/run_claude.py \
 
 ```
 skills/
+  crew/SKILL.md                   总览：做法、手段、模型、任务书、什么时候问你
+  crew-solo/SKILL.md              什么算小事、自己做自己验、怎么汇报
+  crew-duo/SKILL.md               一个主做一个审核；方向没定先竞争
   crew-mission/
     SKILL.md                      档位、对齐、进度、git、交付、协调者
-    references/mission-files.md   任务文档和进度文档的骨架
+    references/mission-files.md   任务文档（含发现栏）和进度文档的骨架
   crew-war/
     SKILL.md                      角色、规划、施工、把关、看门狗、收工
     references/documents.md       war 标记、主轴、板、原话记录、规划书、Leader 任务书
     references/build-rules.md     一批施工通用要求的起点
     scripts/watchdog.sh           没人动时叫醒领头
   dispatch/
-    SKILL.md                      派给谁、任务书、编码要求、验收
+    SKILL.md                      给命令行 AI 的任务书、编码要求、启动、验收
     references/working-principles.md  每份施工任务书都带的工作原则
     references/templates.md       读取任务书、施工任务书、交付、方案、纠偏
     references/drift.md           发现和纠正执行方偏航

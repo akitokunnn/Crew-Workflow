@@ -17,7 +17,7 @@
 
 <p align="center">
   <a href="#install">Install</a> ·
-  <a href="#three-sizes-of-work">Three sizes</a> ·
+  <a href="#four-ways-of-working">Four ways</a> ·
   <a href="#the-skills">Skills</a> ·
   <a href="#examples">Examples</a> ·
   <a href="#faq">FAQ</a> ·
@@ -58,8 +58,8 @@ cp -r ~/Crew-Workflow/skills/* ~/.agents/skills/
 
 | Client | Project scope | Personal scope | Invoke |
 |---|---|---|---|
-| Claude Code | `.claude/skills/<skill>` | `~/.claude/skills/<skill>` | `/crew`, `/crew-mission`, `/crew-war`, `/dispatch`, or just describe the work |
-| Codex | `.agents/skills/<skill>` | `~/.agents/skills/<skill>` | `$crew`, `$crew-mission`, `$crew-war`, `$dispatch`, or just describe the work |
+| Claude Code | `.claude/skills/<skill>` | `~/.claude/skills/<skill>` | `/crew`, `/crew-solo`, `/crew-duo`, `/crew-mission`, `/crew-war`, `/dispatch`, or just describe the work |
+| Codex | `.agents/skills/<skill>` | `~/.agents/skills/<skill>` | `$crew`, `$crew-solo`, `$crew-duo`, `$crew-mission`, `$crew-war`, `$dispatch`, or just describe the work |
 
 Use symlinks (`ln -s`) instead if you want `git pull` to update the installed skills. On Windows,
 copy the folders with Explorer or `Copy-Item -Recurse`. Deleting the folders uninstalls them. See
@@ -71,24 +71,45 @@ Bash on Windows), and at least one executor CLI you are signed in to:
 [Codex](https://github.com/openai/codex), [Gemini CLI](https://github.com/google-gemini/gemini-cli)
 or [Claude Code](https://code.claude.com/docs).
 
-## Three sizes of work
+## Four ways of working
 
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/images/tiers-dark.svg">
-    <img src="docs/images/tiers-light.svg" width="900" alt="Three sizes of work. Just do it: a question, a small fix, or work already aligned step by step. Crew mission: one job worth writing down; align with a mission doc, build, check, hand over unmerged, wrap up after you approve. War room: several blocks in parallel; align, plan, a leader per block, reviewer and watchdog, final review. Dispatch serves both crew missions and war rooms.">
-  </picture>
-</p>
+The agent reads `crew` first, picks the smallest way that fits and tells you which in a line; your
+call wins. Most requests are solo: handing work out costs a fresh agent re-reading everything and
+one more report to read.
 
-The agent picks the size first and tells you which in a line; your call wins.
-
-| Size | Pick it when | What you do |
+| Way | Pick it when | What you do |
 |---|---|---|
-| **Just do it** | A question, a small fix, or work you have already aligned with the agent bit by bit in the conversation | Ask; read the result: what was done, whether it is fixed and tested, whether it is finished |
-| **Crew mission** | One job worth writing down: a feature, a stubborn bug, reworking one module | Align at the start; try it and approve it at the end |
-| **War room** | Several blocks that need their own leaders and run in parallel for hours or days | The same; in between, asked only in five cases |
+| **Solo** | A question, a lookup, configuration, a fix in a file or two: minutes, no separate branch, no second opinion needed | Ask; read the result |
+| **Duo** | One clear piece of delegated work: one agent makes it, another that did not write it reviews it. When the direction is still open, two agents each propose and the lead compares first | Read the result; the lead accepts and closes it. A choice that sets your direction comes to you with a recommendation |
+| **Crew mission** | One job worth writing down, done in stages: a feature, a stubborn bug, reworking one module | Align at the start; try it and approve it at the end |
+| **Crew war** | Several blocks that need their own leaders and run in parallel for hours or days | The same; in between, asked only in five cases |
+
+Inside a mission or a war, each stage or block is usually run as a duo. Once work is aligned (or
+obviously small), the agent starts without asking "may I start?"; briefs are written for the AI,
+and what you read is a short summary in plain words with no key step left out.
 
 ## The skills
+
+### crew: the map
+
+The entry point. It says which way of working fits, which means to use (the app's own workers by
+default, `dispatch` to launch a coding CLI directly, a helper inside the session for a wide read,
+or another standing agent that owns the area), how to pick a model by the work, how to tell a duo
+from a competition, and when to stop and ask you.
+
+### crew-solo: just do it
+
+The session you talk to does the work itself, checks it the way you would (runs it, opens it, looks
+at it) and closes it. If it turns out bigger than it looked, it moves up to a duo or a mission and
+says so.
+
+### crew-duo: one makes, one reviews
+
+The test for which kind: if getting it wrong means "fix it", one agent makes and a second, ideally
+a different model, reviews read-only for real problems; the maker fixes, a re-review checks only
+those. If it means "the whole road was wrong", two agents first each propose a version and the lead
+compares them, then it continues as one makes, one reviews. The lead re-runs the result itself
+before closing it.
 
 ### crew-mission: one session owns one job
 
@@ -98,9 +119,9 @@ what is not wanted. It asks whatever it needs, each question with a suggested an
 describe the goal the same way, and starts when you agree.
 
 Then it runs straight through. A **progress file** records when each stage finished and what it
-produced. Long work goes to executors, chosen by the kind of work: through the app's own
-workers if the app you use has them, otherwise through `dispatch`. The session
-re-runs everything itself and has an independent agent review anything beyond a small change.
+produced, and the mission doc keeps a **findings** section (confirmed, hypothesis, tried and how it
+came out) that every brief points to. Each stage runs as a duo: through the app's own workers if the
+app you use has them, otherwise through `dispatch`. The session re-runs everything itself.
 
 When the checks are done (its own tests, the independent review, a real-AI run if AI behaviour
 changed) it hands the work over as it is, unmerged, with a **report** written for this job: the
@@ -142,11 +163,13 @@ block's branch and worktree.
 
 ### dispatch: executors whose "done" is checked
 
-`dispatch` is how both of the others hand out work, and it does not need you there: the session that
+`dispatch` launches a coding CLI directly, for when the app has no workers of its own or cannot
+run the agent you want; it does not need you there: the session that
 aligned with you, or one of its leaders, works from the aligned documents and asks that main session,
 not you, when something is unclear. It writes a brief (the goal
 quoted from the mission doc, numbered scope, red lines, coding principles), launches an executor in
-the background, and accepts nothing it has not re-run. The one time it asks you is on first use: it
+the background, and accepts nothing it has not re-run. A launched CLI gets no preamble from an app,
+so the brief also says how to report back and where the shared record is. The one time it asks you is on first use: it
 detects the executor CLIs on your machine and asks which to use for what, including a cheap and a
 mid-tier model for real-AI trial runs.
 
@@ -203,8 +226,10 @@ Add `--dry-run` to print the command without calling any AI.
 
 | You say | What happens |
 |---|---|
+| *"Turn on format-on-save in this repo's editor settings."* | Solo: done in the session, no brief, no worker |
+| *"Fix the flaky retry in the sync service on its own branch and have someone check it."* | A duo: one agent fixes it, another reviews it, the lead re-runs the tests and closes it |
 | *"Add CSV export to the reports page. See it through, I'll look at the result."* | A crew mission: a few questions, a mission doc, then the work to try and a report |
-| *"Use the war room: shared lists in our to-do app, changes show up on the other phone within seconds, nothing typed offline is lost."* | A war room: alignment, a core document you agree on, leaders per block |
+| *"Run it as a crew war: shared lists in our to-do app, changes show up on the other phone within seconds, nothing typed offline is lost."* | A crew war: alignment, a core document you agree on, leaders per block |
 | *"Dispatch this to Codex: rename `getUser` to `fetchUser` across the repo and run the tests."* | One brief, one executor run, re-checked before you hear "done" |
 
 [`examples/`](examples/README.md) has the smoke brief and the documents of a small fictional war
@@ -235,7 +260,7 @@ Whatever you set on first use. The rule of thumb: long, rigid work to a cheaper,
 or creative work to the strongest you have. No model names are pinned in the skills.
 
 **When is a job "done"?**
-A small job, when the agent finishes it; it merges and pushes it itself. A crew mission or war room,
+A solo job or a duo, when the agent has finished and checked it; it merges and pushes it itself. A crew mission or crew war,
 only when you approve it. Until then the work waits, unmerged, where the report says you can try it;
 if you are not happy, say so in a sentence and it keeps going.
 
@@ -254,16 +279,19 @@ behaviour is hard) in an isolated home and work folder, and the report says what
 
 ```
 skills/
+  crew/SKILL.md                   the map: ways of working, means, models, briefs, when to ask
+  crew-solo/SKILL.md              what counts as small, checking and reporting your own work
+  crew-duo/SKILL.md               one makes, one reviews; compete when the direction is open
   crew-mission/
     SKILL.md                      sizes, alignment, progress, git, delivery, coordinator
-    references/mission-files.md   mission doc and progress file skeletons
+    references/mission-files.md   mission doc (with findings) and progress file skeletons
   crew-war/
     SKILL.md                      roles, plan, build, gates, watchdog, wrap-up
     references/documents.md       war marker, compass, board, user's words, plan, leader brief
     references/build-rules.md     starting point for a batch's build rules
     scripts/watchdog.sh           wakes the lead when nothing moves
   dispatch/
-    SKILL.md                      who gets what, briefs, coding rules, acceptance
+    SKILL.md                      briefs for launched CLIs, coding rules, launching, acceptance
     references/working-principles.md  principles pasted into every build brief
     references/templates.md       read brief, build brief, delivery, plan, correction
     references/drift.md           noticing and correcting executor drift

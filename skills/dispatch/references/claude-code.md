@@ -19,7 +19,7 @@ want the child to use). Started from a plain terminal it clears nothing. `CLAUDE
 ## Good at
 
 Judgment-heavy work that benefits from tools and long context: leading a block of work (as a
-"leader" in the war-room skill), reviewing a plan or a diff as an independent reviewer, writing that
+"leader" in the crew-war skill), reviewing a plan or a diff as an independent reviewer, writing that
 needs taste, and investigations that need many small decisions along the way.
 
 ## Command

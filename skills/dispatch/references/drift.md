@@ -37,7 +37,7 @@ bigger and the result no better:
 4. If the same failure shows up across fresh sessions, the task split or the approach is wrong. Step
    back and re-plan it yourself.
 5. When the way forward needs a decision beyond the brief, ask the main session. It takes the
-   question to the user only in the cases the war-room skill lists (section 5).
+   question to the user only in the cases the crew-war skill lists (section 5).
 
 ## Writing a correction
 

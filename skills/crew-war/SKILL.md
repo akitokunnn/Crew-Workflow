@@ -1,9 +1,9 @@
 ---
-name: war-room
-description: Run a large piece of work with a team of AI agents while the user only shows up at the start and the end. The lead aligns the vision with the user and writes it down; leaders each own a block; executors do the work; an independent reviewer finds real problems; a watchdog catches stalls; a separate test line writes end-to-end tests from the user's paths. Ends with a report written for this task for the user to check; once they approve, the AI merges, pushes and cleans up. Use for changes that span several modules or layers, need parallel work, or take hours to days; when the user says "war room", "plan this out and run it", "split it across agents" (in Chinese: 作战室、规划书、下发会话、并行施工). One job that needs no team is a crew mission instead.
+name: crew-war
+description: Run a large piece of work with a team of AI agents while the user only shows up at the start and the end. The lead aligns the vision with the user and writes it down; leaders each own a block; executors do the work; an independent reviewer finds real problems; a watchdog catches stalls; a separate test line writes end-to-end tests from the user's paths. Ends with a report written for this task for the user to check; once they approve, the AI merges, pushes and cleans up. Use for changes that span several modules or layers, need parallel work, or take hours to days; when the user says "crew war", "war room", "plan this out and run it", "split it across agents" (in Chinese: 作战室、规划书、下发会话、并行施工). One job that needs no team is a crew mission instead.
 ---
 
-# War room: big work, user at both ends
+# Crew war: big work, user at both ends
 
 You are the **lead**. You talk with the user, set direction, start the leaders, and report. You do
 not do the long work yourself, and the user can always reach you.
@@ -17,7 +17,8 @@ This skill does not repeat them; it adds what a team needs on top.
 
 | Size | How long | How |
 |---|---|---|
-| Just do it | seconds to minutes | Answer yourself, or have a helper look something up. No documents, no sessions; the AI closes it itself (crew-mission, section 0) |
+| Just do it | seconds to minutes | Answer yourself, or have a helper look something up. No documents, no sessions; the AI closes it itself (crew-solo skill) |
+| Duo | one clear delegated piece | One makes, one reviews: the crew-duo skill |
 | Crew mission | one job, minutes to hours | One session sees it through: the crew-mission skill. No leaders, no watchdog |
 | War room | hours to days, several blocks | The full flow below |
 
@@ -113,7 +114,7 @@ unsure, do one thing fewer and do the rest well.
   progress log, the user's words). Smaller runs leave out what they do not need.
 - Each leader's brief is complete: the war line, paths to the three documents, this block's usage paths and share
   of the work, where to change things, whom it depends on, whom it reports to. Every block runs
-  explore -> build -> reviewer; nothing is done before the reviewer passes it.
+  explore -> build -> reviewer (a duo, crew-duo skill); nothing is done before the reviewer passes it.
 - **Cross-block matters go on the board**: append only, numbered, each entry says for whom and what.
   Every cross-block decision is on the board; in-block detail stays with the leader.
 - Build briefs state the principles: reuse what exists first; one implementation per concern; no

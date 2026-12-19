@@ -10,16 +10,18 @@ leaves it to you until the handover. You do the thinking, the judging and the ta
 goes to executors.
 
 The user's and the project's own rules come first (CLAUDE.md, AGENTS.md, memory, personal notes).
-How to hand work to an executor is in the **dispatch** skill; bigger work with several blocks is the
-**war-room** skill. This skill does not repeat either.
+Which way of working fits is in the **crew** skill; how to hand work to an executor is in the
+**dispatch** skill; bigger work with several blocks is the **crew-war** skill. This skill does not
+repeat them.
 
 ## 0. Is it a mission?
 
 | Size | What it looks like | How |
 |---|---|---|
-| Just do it | A question, a small fix (a file or two, documentation), or work the user has already aligned with you bit by bit in the conversation | Do it. No mission doc, no progress file |
+| Just do it | A question, a small fix (a file or two, documentation), or work the user has already aligned with you bit by bit in the conversation | Do it (crew-solo skill). No mission doc, no progress file |
+| Duo | One clear piece of delegated work that needs no alignment beyond the request | The crew-duo skill; you accept and close it |
 | Crew mission | One job that is worth writing down: a feature, a stubborn bug, reworking one module | This skill |
-| War room | Several blocks that need their own leaders and run in parallel for hours or days | The war-room skill |
+| Crew war | Several blocks that need their own leaders and run in parallel for hours or days | The crew-war skill |
 
 Before starting, say in a line which size you picked and why, so the user can redirect you before
 any work is done; the user's call wins. Do not turn every request into a mission.
@@ -54,16 +56,17 @@ code is.
 ## 2. Carry it out
 
 - **Once aligned, run straight through.** Involve the user only in the five cases listed in the
-  war-room skill (section 5), and pause only the part they affect. Everything else you decide and
+  crew-war skill (section 5), and pause only the part they affect. Everything else you decide and
   record. A change to something the user decided goes into the mission doc first; reversing it is
   one of the five cases.
 - **Keep a progress file**: the stages planned at the start, and for each finished stage the time it
   finished and what it produced (a commit, a file, a screenshot). Anyone opening it sees at once
   where the work stands.
-- **Hand out work by its kind** (dispatch skill, section 2). If the app you are running in has its
+- **Hand out work by its kind** (crew skill, section 2), and run each stage as a duo (crew-duo
+  skill): one makes, one reviews; when a stage has to choose a direction, compete first. If the app you are running in has its
   own way to start workers or sub-sessions, prefer it, so the work stays visible where the user
   already looks; the dispatch launchers are for working with the coding CLIs directly. Either way,
-  every brief quotes the vision from the mission doc instead of retelling it, and acceptance is your
+  every brief points to the mission doc (vision and findings) instead of retelling it, and acceptance is your
   own re-run, not the executor's word (dispatch, section 9).
 - For anything beyond a small change, have a separate agent that did not write the work review it
   once for real problems before you deliver: the author's eyes miss the same things they missed
@@ -78,7 +81,7 @@ code is.
 ## 3. Git the user does not have to think about
 
 The user sees the state of the work, never the git behind it. These rules hold for every size,
-and the war-room skill uses them too.
+and the crew-war skill uses them too.
 
 1. **The user sees three states**: in progress, waiting for you to check, done. Branch names and
    commit ids stay out of what you tell the user unless they ask.
@@ -145,6 +148,6 @@ When the user runs several missions in parallel, one main session can act as **c
 
 ## 6. Discipline
 
-The war-room skill's discipline (section 8) applies here too: ask when words are ambiguous, do not
+The crew-war skill's discipline (section 8) applies here too: ask when words are ambiguous, do not
 box the models in, write decisions down when they are made, look at the evidence yourself, give the
 user the short version, and turn corrections into principles.

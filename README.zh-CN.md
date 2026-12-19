@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="assets/logo.svg" width="104" alt="Crew-War 标志：一张圆桌，中间的领头座位连着三个座位">
+  <img src="assets/logo.svg" width="104" alt="Crew-Workflow 标志：一张圆桌，中间的领头座位连着三个座位">
 </p>
 
-<h1 align="center">Crew-War</h1>
+<h1 align="center">Crew-Workflow</h1>
 
 <p align="center">
   <b>一组技能，让一队 AI 把软件活从“我想要这个”一路做到你点头通过的报告。</b><br>
@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/akitokunnn/Crew-War/actions/workflows/ci.yml"><img src="https://github.com/akitokunnn/Crew-War/actions/workflows/ci.yml/badge.svg" alt="Skill checks"></a>
+  <a href="https://github.com/akitokunnn/Crew-Workflow/actions/workflows/ci.yml"><img src="https://github.com/akitokunnn/Crew-Workflow/actions/workflows/ci.yml/badge.svg" alt="Skill checks"></a>
   <img src="https://img.shields.io/badge/python-3.9%2B-3776ab" alt="Python 3.9+">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2ea44f" alt="MIT 许可证"></a>
 </p>
@@ -26,36 +26,39 @@
 
 ---
 
-Crew-War 是三个技能，给 Claude Code、Codex 以及任何能加载 agent 技能的客户端用。技能是你的编码 AI
+Crew-Workflow 是一组技能，给 Claude Code、Codex 以及任何能加载 agent 技能的客户端用。技能是你的编码 AI
 照着做的流程，再加几个启动脚本；没有服务要部署，也没有框架要跑。
 
 | 技能 | 用来做什么 |
 |---|---|
+| [`crew`](skills/crew/SKILL.md) | 入口：选怎么做（solo、duo、mission、war）和用什么手段派 |
+| [`crew-solo`](skills/crew-solo/SKILL.md) | 小事由对话的会话自己做完、自己验、自己关 |
+| [`crew-duo`](skills/crew-duo/SKILL.md) | 一个主做一个审核；方向没定时两个各出一版，领头比较 |
 | [`crew-mission`](skills/crew-mission/SKILL.md) | 一件事一个会话，从对齐一路做到交付：对齐、推进、复核、交付，你通过后收尾 |
-| [`war-room`](skills/war-room/SKILL.md) | 大活拆成几块并行，有验收员和看门狗把关 |
+| [`crew-war`](skills/crew-war/SKILL.md) | 大活拆成几块并行，有验收员和看门狗把关 |
 | [`dispatch`](skills/dispatch/SKILL.md) | 把活派给 Codex、Gemini CLI 或 Claude Code 当执行方，亲自复跑过才收 |
 
 ## 安装
 
-把 `skills/` 下的三个文件夹都复制到客户端的技能目录。`crew-mission` 和 `war-room` 派活靠
-`dispatch`，共用的规则互相引用。
+把 `skills/` 下的所有文件夹都复制到客户端的技能目录。`crew` 是入口；其余技能共用的规则互相引用，
+起命令行执行方靠 `dispatch`。
 
 ```bash
-git clone https://github.com/akitokunnn/Crew-War.git ~/Crew-War
+git clone https://github.com/akitokunnn/Crew-Workflow.git ~/Crew-Workflow
 
 # Claude Code（个人范围）
 mkdir -p ~/.claude/skills
-cp -r ~/Crew-War/skills/* ~/.claude/skills/
+cp -r ~/Crew-Workflow/skills/* ~/.claude/skills/
 
 # Codex（个人范围）
 mkdir -p ~/.agents/skills
-cp -r ~/Crew-War/skills/* ~/.agents/skills/
+cp -r ~/Crew-Workflow/skills/* ~/.agents/skills/
 ```
 
 | 客户端 | 项目范围 | 个人范围 | 调用 |
 |---|---|---|---|
-| Claude Code | `.claude/skills/<技能>` | `~/.claude/skills/<技能>` | `/crew-mission`、`/war-room`、`/dispatch`，或直接描述要做的事 |
-| Codex | `.agents/skills/<技能>` | `~/.agents/skills/<技能>` | `$crew-mission`、`$war-room`、`$dispatch`，或直接描述要做的事 |
+| Claude Code | `.claude/skills/<技能>` | `~/.claude/skills/<技能>` | `/crew`、`/crew-mission`、`/crew-war`、`/dispatch`，或直接描述要做的事 |
+| Codex | `.agents/skills/<技能>` | `~/.agents/skills/<技能>` | `$crew`、`$crew-mission`、`$crew-war`、`$dispatch`，或直接描述要做的事 |
 
 想用 `git pull` 直接更新，就改用软链接（`ln -s`）。Windows 上用资源管理器或 `Copy-Item -Recurse`
 复制。删掉文件夹就是卸载。各客户端从哪里加载技能，见
@@ -104,7 +107,7 @@ git 不用你操心。你只看到三种状态：做着、待你验收、已完�
 同时推进好几件？可以让一个主会话当**协调者**：你自己和各个分会话对齐、开推；对齐之后协调者盯到底，
 谁停了、卡了就点名催，结果回来对照各自的任务文档帮你看是否到位。它不替你和分会话对齐方向。
 
-### war-room：大活，一个团队，你只在两头
+### crew-war：大活，一个团队，你只在两头
 
 <p align="center">
   <picture>
@@ -165,7 +168,7 @@ python3 run_<执行方>.py --task <任务书.md> [--mode read|write|full] \
 ```bash
 mkdir -p /tmp/awr-smoke && echo hello > /tmp/awr-smoke/a.txt
 python3 ~/.claude/skills/dispatch/scripts/run_claude.py \
-    --task ~/Crew-War/examples/smoke/list-files_brief.md \
+    --task ~/Crew-Workflow/examples/smoke/list-files_brief.md \
     --mode read --workdir /tmp/awr-smoke
 ```
 
@@ -222,7 +225,7 @@ skills/
   crew-mission/
     SKILL.md                      档位、对齐、进度、git、交付、协调者
     references/mission-files.md   任务文档和进度文档的骨架
-  war-room/
+  crew-war/
     SKILL.md                      角色、规划、施工、把关、看门狗、收工
     references/documents.md       war 标记、主轴、板、原话记录、规划书、Leader 任务书
     references/build-rules.md     一批施工通用要求的起点

@@ -2,7 +2,7 @@
 
 Both live in the project's git-ignored task folder, for example `<tasks>/<mission>/`. They are
 starting points: keep what the mission needs and drop the rest. A war room's core document and
-progress log use the same shapes (see the war-room skill's `references/documents.md`).
+progress log use the same shapes (see the crew-war skill's `references/documents.md`).
 
 ## Mission doc (`<tasks>/<mission>/mission.md`)
 
@@ -28,6 +28,13 @@ must not drift from>
 - by the AI: <decision>, because <reason>
 
 ## Not wanted
+
+## Findings
+<for exploratory work; every brief says to read this first>
+- confirmed: <fact>, evidence: <link>
+- hypothesis: <what we think>, to test by: <how>
+- tried: <what>, result: <what happened> (<date>)
+
 ## Open questions
 <removed one by one as they are answered; empty once aligned>
 ```

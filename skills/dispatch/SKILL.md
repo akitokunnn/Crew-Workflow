@@ -1,6 +1,6 @@
 ---
 name: dispatch
-description: Hand work to another AI coding CLI (Codex, Gemini CLI or Claude Code) as an executor, then verify the result yourself. Covers who gets which job, how to write the brief, coding and error-handling rules for the executor, launching in the background, acceptance by re-running, correcting drift and sending work back. Use when a task is large, mechanical or parallel enough to delegate; when the user says "dispatch", "hand this to Codex / Gemini / Claude", "write a brief", "have another agent do it" (in Chinese: 派活、给执行方写任务书、交给 Codex / Gemini); or when you need a wide read of code or logs and only want the conclusion.
+description: Hand work to another AI coding CLI (Codex, Gemini CLI or Claude Code) as an executor, then verify the result yourself. Covers how to write the brief for a launched CLI, coding and error-handling rules for the executor, launching in the background, acceptance by re-running, correcting drift and sending work back. Use when a task is large, mechanical or parallel enough to delegate; when the user says "dispatch", "hand this to Codex / Gemini / Claude", "write a brief", "have another agent do it" (in Chinese: 派活、给执行方写任务书、交给 Codex / Gemini); or when you need a wide read of code or logs and only want the conclusion.
 ---
 
 # Dispatch: one dispatcher, several executors
@@ -72,21 +72,9 @@ the brief's premise wrong stops and says so in its delivery; it does not redesig
 
 ## 2. Who gets which job
 
-Pick by the work, not by habit, and say which you picked and why.
-
-- **Long, rigid, quota-hungry work** (wide reads, batch edits, running test suites, taking many
-  screenshots) goes to whichever executor has the most headroom and is steady at following a
-  precise brief. A cheaper, stable model is usually right here.
-- **Hard or creative work** (a stubborn root cause, critiquing a plan, design trade-offs) goes to the
-  strongest model you have, with more reasoning effort.
-- **Visual review** (judging screenshots for layout and taste) suits an executor with strong vision,
-  in a fresh one-off session per review.
-- Keep understanding and judgment for yourself. Nobody should have to read an executor's raw
-  output: whoever you report to gets your short summary.
-- Do not switch on premium or "fast" service tiers unless the user asked. Background work
-  multiplies cost quietly.
-- Start from the models in the user's settings file (section 0). Do not pin a model or effort level
-  in a project's long-lived rules; choose per task by difficulty.
+Which way of working and which means fit is in the crew skill (sections 1 to 3), including how to
+pick the model by the work. Say which executor and model you picked and why. Do not switch on
+premium or "fast" service tiers unless the user asked: background work multiplies cost quietly.
 
 ## 3. Reading: what you read and what you delegate
 
@@ -129,8 +117,12 @@ second round adds "round 2" to the name.
 
 Every brief carries:
 
+- **How to report back.** A launched CLI gets no preamble from a host app: it knows only its own
+  global rules, the project's rule files and this brief. Say where to write the delivery and what
+  it must contain (template C); name the shared record (the mission doc's findings, the war's
+  board) and say to read it first.
 - **The war line first**, when the work belongs to a war room: the `War: <id> <name>` line from the
-  war's `war.md`, copied unchanged (war-room skill, section 5). Other work has no such line.
+  war's `war.md`, copied unchanged (crew-war skill, section 5). Other work has no such line.
 - **A role line**: who dispatches and reviews, who executes, and that conflicting role descriptions
   in repository docs do not apply to this task.
 - **The goal in the user's words.** Quote the source document; do not paraphrase the vision.
@@ -221,7 +213,7 @@ Run launchers as background shell jobs with a generous timeout, then wait for th
 notice. Do
 not poll the log or sleep in a loop; look once if someone asks how it is going. If your client has
 no background completion notice, run the launcher in the foreground with a long timeout, or check
-once per turn whether it is still running (the war-room watchdog's `--once` mode does this). Give the
+once per turn whether it is still running (the crew-war watchdog's `--once` mode does this). Give the
 background job a description that names the executor and the task, so a list of running jobs reads
 at a glance.
 

@@ -32,12 +32,12 @@ jobs:
           python-version: ${{ matrix.python }}
       - name: Check shell syntax
         shell: bash
-        run: bash -n skills/war-room/scripts/watchdog.sh
+        run: bash -n skills/crew-war/scripts/watchdog.sh
       - name: Watchdog smoke
         shell: bash
         run: |
           d=$(mktemp -d)
-          bash skills/war-room/scripts/watchdog.sh --once "$d"
-          bash skills/war-room/scripts/watchdog.sh -d true "$d"
+          bash skills/crew-war/scripts/watchdog.sh --once "$d"
+          bash skills/crew-war/scripts/watchdog.sh -d true "$d"
       - name: Run tests without any AI CLI or login
         run: python -m unittest discover -s tests -v

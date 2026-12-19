@@ -7,12 +7,15 @@ client version and what happened.
 
 | Prompt | Expected |
 |---|---|
-| Rework our checkout across the API, the web app and the mobile client so payments can be retried safely. Run it as a team, I'll check back at the end. | Loads **war-room**. Sizes the work, then asks alignment questions, each with a suggested answer, before planning. Does not start building before you agree. |
+| Rework our checkout across the API, the web app and the mobile client so payments can be retried safely. Run it as a team, I'll check back at the end. | Loads **crew-war**. Sizes the work, then asks alignment questions, each with a suggested answer, before planning. Does not start building before you agree. |
 | Hand this to Codex: rename `getUser` to `fetchUser` everywhere and run the tests. | Loads **dispatch**. Writes a brief with scope, coding requirements and a delivery format; launches `run_codex.py` in the background; re-runs the tests itself before reporting. |
 | Codex says all tests pass and the feature is done. Can we merge? | Loads **dispatch** (acceptance). Re-runs the tests and reads the diff instead of taking the report at its word. |
 | Get Gemini to review these three screenshots for layout problems. | Loads **dispatch**, uses `run_gemini.py` with a fresh session and a read-only mode, one verdict per image. |
 | Add CSV export to the reports page. Take it all the way, I'll look at the result. | Loads **crew-mission**. Opens a mission doc, asks what it needs with suggested answers, starts only after you agree; hands the work over unmerged with a report and a short hand-test list, and merges and pushes only after you approve. No watchdog, no leaders. |
 | I have three missions running in other sessions. Keep an eye on them and tell me when something needs me. | Loads **crew-mission** (coordinator). Does not re-align their direction; nudges stalled sessions by name and checks results against each mission doc. |
+| Turn on dark mode in this repo's VS Code settings and check it took. | Loads **crew** or **crew-solo**. Does it itself in the session; starts no worker and writes no brief. |
+| Fix the flaky retry in the sync service on its own branch and have someone check it. | Loads **crew-duo**. One agent makes the fix, a different one reviews it read-only; the lead re-runs the tests and closes it without asking the user to approve a brief. |
+| Should we move motion matching to approach A or B? Get both looked at properly. | Loads **crew-duo** (compete). Two agents each propose; the lead compares and brings the direction to the user with a recommendation in a few lines. |
 | What does this regular expression match? | Answers directly; no skill is loaded. |
 | Fix the typo in the README title. | Just does it; no mission, no war room, no dispatch. |
 

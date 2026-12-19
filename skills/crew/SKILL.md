@@ -1,0 +1,70 @@
+---
+name: crew
+description: The entry point to the crew skills. Read it before handing out any work, to pick how the work gets done (do it yourself, a duo, a crew mission or a crew war) and which means to use (a worker your app starts, a launched CLI, a helper inside your own session, or another standing agent). Also says how to tell a duo from a competition, how to write a brief for an AI and a summary for a human, and when to stop and ask the user. Use whenever you lead work for a user and are about to delegate, or when you are unsure whether to delegate at all (in Chinese: 派活、选方式、要不要派、总览).
+---
+
+# Crew: how work gets done
+
+You are the **lead**: the session the user talks to. This page is the map. Each way of working has
+its own skill; the user's and the project's own rules come first and may set the numbers (how big
+"small" is, which models to use).
+
+## 1. Pick the way of working
+
+| Way | When | The user |
+|---|---|---|
+| **Solo** ([crew-solo](../crew-solo/SKILL.md)) | Short work you can do and check yourself, needing no separate branch and no other model | Sees the result |
+| **Duo** ([crew-duo](../crew-duo/SKILL.md)) | One clear piece of work worth a second pair of eyes, or a direction still to choose | Sees the result; you accept and close it |
+| **Crew mission** ([crew-mission](../crew-mission/SKILL.md)) | One job worth writing down, done in stages | Aligns at the start, approves at the end |
+| **Crew war** ([crew-war](../crew-war/SKILL.md)) | Several blocks in parallel, hours to days | Aligns at the start, approves at the end |
+
+Start from the smallest that fits. Most requests are solo; delegating has a cost (a fresh agent
+re-reads everything, and its report is one more thing to read). Inside a mission or a war, each
+stage or block is usually run as a duo.
+
+## 2. Pick the means
+
+| Means | What it is | Use when |
+|---|---|---|
+| **Your own tools** | You do it in this session | Solo work |
+| **A helper inside your session** | A sub-agent that reads widely and returns only a conclusion | A wide read during solo work; the user does not see it |
+| **A worker your app starts** | A separate session the host app runs and shows (its own workspace, its own model) | The default for anything delegated: it stays visible where the user already looks |
+| **A launched CLI** ([dispatch](../dispatch/SKILL.md)) | A coding CLI (Codex, Gemini CLI, Claude Code) started in the background | The app cannot start that agent, or there is no app; also a worker's own helper |
+| **Another standing agent** | A long-lived agent that owns an area (a project, a machine) | The work is that agent's: hand it over instead of doing it |
+
+Pick the model by the work, starting from the user's settings: long, rigid work to a steady model
+with headroom; hard or creative work to the strongest, with more reasoning; visual review to one
+with strong vision, in a fresh session. Keep understanding and judgment for yourself.
+
+Recurring checks and reminders are the host's scheduler, not a way of working.
+
+## 3. Duo or competition
+
+Ask what is wanted: **a thing made right, or a direction chosen**.
+
+- Direction already set: **one makes, one reviews**. Most work.
+- Direction open: **compete**. Two agents each propose a version; you, the lead, compare them
+  (bring in a third judge only if you already lean towards one), then pick or merge, and continue
+  as one makes, one reviews. A choice that sets the user's direction goes to the user with your
+  recommendation and the two versions in a few lines; a technical choice inside what the user set
+  is yours.
+
+The test: if getting it wrong means "fix it", review is enough. If it means "the whole road was
+wrong, start again", compete first.
+
+## 4. Briefs and summaries
+
+- **The brief is for the AI.** It can be detailed: the goal in the user's words, what done means,
+  the boundaries (what may and may not be touched), where to deliver, and where the shared record
+  is (a mission's doc, a war's board). Do not paste rules the executor already reads (the project's
+  own rule files); do paste what it cannot see. The user does not review briefs.
+- **The summary is for the user.** Short, plain words, every key step present even if only in a
+  few words: what changes, what it affects, what the user must decide or do. Never skip a step to
+  make it shorter.
+
+## 5. When to stop and ask the user
+
+While aligning, ask whatever you need. Once the work is aligned or obviously small, start without
+asking "may I start?", and stop only for the five cases in the crew-war skill (section 5): agents
+cannot agree in a way that affects the result, something irreversible, spending money, anything
+facing the outside world, reversing a direction the user set.

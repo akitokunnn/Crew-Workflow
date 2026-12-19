@@ -1,6 +1,6 @@
 # Case study: five batches in parallel, about 17 hours
 
-This is one real run of the war-room flow, written up after the fact. The product was a desktop and
+This is one real run of the crew-war flow, written up after the fact. The product was a desktop and
 web application for coordinating several AI agents. The work was one large iteration: five batches
 of changes across the backend, the web front end and the desktop shell, run in parallel by AI agents.
 The user aligned with the lead at the start (23 points were agreed) and came back at the end.
@@ -114,7 +114,7 @@ The lead stopped it: fix contract mismatches, false rejections and anything a re
 record deliberate forgery as a known limitation; no further rounds.
 
 **Principle:** the reviewer looks only for real problems, has a round limit, and a re-review checks
-only the previous round's must-fix items. (war-room, section 5)
+only the previous round's must-fix items. (crew-war, section 5)
 
 ### 2. The fast tier was on by default, and the quota went with it
 
@@ -137,7 +137,7 @@ dialogs go to stderr instead, and an uncaught error exits with a non-zero code. 
 walkthroughs moved to a browser the user had approved for automation.
 
 **Principle:** tests and screenshots do not disturb the user's desktop: hidden windows, no dialogs,
-everything closed afterwards. (dispatch, section 10; war-room build rules)
+everything closed afterwards. (dispatch, section 10; crew-war build rules)
 
 ### 4. Trial runs wrote into the user's real session history
 
@@ -161,7 +161,7 @@ actually use.
 
 **Principle:** do not box the models in. Rules state reasons; mechanisms guard only red lines; a
 model that occasionally does not follow is a known limitation, not a reason for a new rule.
-Choose trial models that match real use. (war-room, sections 1 and 8)
+Choose trial models that match real use. (crew-war, sections 1 and 8)
 
 ## What the user saw
 

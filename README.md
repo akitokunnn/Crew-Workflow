@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="assets/logo.svg" width="104" alt="Crew-War logo: a round table with a lead seat linked to three seats">
+  <img src="assets/logo.svg" width="104" alt="Crew-Workflow logo: a round table with a lead seat linked to three seats">
 </p>
 
-<h1 align="center">Crew-War</h1>
+<h1 align="center">Crew-Workflow</h1>
 
 <p align="center">
   <b>Agent skills that let a crew of AI agents carry software work from "here is what I want" to a report you approve.</b><br>
@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/akitokunnn/Crew-War/actions/workflows/ci.yml"><img src="https://github.com/akitokunnn/Crew-War/actions/workflows/ci.yml/badge.svg" alt="Skill checks"></a>
+  <a href="https://github.com/akitokunnn/Crew-Workflow/actions/workflows/ci.yml"><img src="https://github.com/akitokunnn/Crew-Workflow/actions/workflows/ci.yml/badge.svg" alt="Skill checks"></a>
   <img src="https://img.shields.io/badge/python-3.9%2B-3776ab" alt="Python 3.9+">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2ea44f" alt="MIT license"></a>
 </p>
@@ -26,37 +26,40 @@
 
 ---
 
-Crew-War is three skills for Claude Code, Codex and any other client that loads agent skills. They
+Crew-Workflow is a set of skills for Claude Code, Codex and any other client that loads agent skills. They
 are written procedures your coding agent follows, plus a few small launcher scripts. There is no
 server and no framework to run.
 
 | Skill | What it is for |
 |---|---|
+| [`crew`](skills/crew/SKILL.md) | The entry point: pick how the work gets done (solo, duo, mission, war) and which means to use |
+| [`crew-solo`](skills/crew-solo/SKILL.md) | Small work the session you talk to just does, checks and closes itself |
+| [`crew-duo`](skills/crew-duo/SKILL.md) | One makes, one reviews; when the direction is open, two propose and the lead compares |
 | [`crew-mission`](skills/crew-mission/SKILL.md) | One job, one session, seen through: align, build, check, hand over, wrap up after you approve |
-| [`war-room`](skills/war-room/SKILL.md) | Big work split into blocks that run in parallel, with a reviewer and a watchdog |
+| [`crew-war`](skills/crew-war/SKILL.md) | Big work split into blocks that run in parallel, with a reviewer and a watchdog |
 | [`dispatch`](skills/dispatch/SKILL.md) | Hand work to Codex, Gemini CLI or Claude Code as an executor, and accept it only after re-running it |
 
 ## Install
 
-Copy all three folders from `skills/` into your client's skills folder. `crew-mission` and
-`war-room` rely on `dispatch` for handing out work, and on each other for shared rules.
+Copy every folder from `skills/` into your client's skills folder. `crew` is the entry point; the
+others point to each other for shared rules, and to `dispatch` for launching coding CLIs.
 
 ```bash
-git clone https://github.com/akitokunnn/Crew-War.git ~/Crew-War
+git clone https://github.com/akitokunnn/Crew-Workflow.git ~/Crew-Workflow
 
 # Claude Code (personal scope)
 mkdir -p ~/.claude/skills
-cp -r ~/Crew-War/skills/* ~/.claude/skills/
+cp -r ~/Crew-Workflow/skills/* ~/.claude/skills/
 
 # Codex (personal scope)
 mkdir -p ~/.agents/skills
-cp -r ~/Crew-War/skills/* ~/.agents/skills/
+cp -r ~/Crew-Workflow/skills/* ~/.agents/skills/
 ```
 
 | Client | Project scope | Personal scope | Invoke |
 |---|---|---|---|
-| Claude Code | `.claude/skills/<skill>` | `~/.claude/skills/<skill>` | `/crew-mission`, `/war-room`, `/dispatch`, or just describe the work |
-| Codex | `.agents/skills/<skill>` | `~/.agents/skills/<skill>` | `$crew-mission`, `$war-room`, `$dispatch`, or just describe the work |
+| Claude Code | `.claude/skills/<skill>` | `~/.claude/skills/<skill>` | `/crew`, `/crew-mission`, `/crew-war`, `/dispatch`, or just describe the work |
+| Codex | `.agents/skills/<skill>` | `~/.agents/skills/<skill>` | `$crew`, `$crew-mission`, `$crew-war`, `$dispatch`, or just describe the work |
 
 Use symlinks (`ln -s`) instead if you want `git pull` to update the installed skills. On Windows,
 copy the folders with Explorer or `Copy-Item -Recurse`. Deleting the folders uninstalls them. See
@@ -115,7 +118,7 @@ Running several missions at once? One main session can act as **coordinator**: y
 mission session yourself; the coordinator then watches them to the end, nudges any that stall, and
 checks each result against its mission doc.
 
-### war-room: big work, a team, you at both ends
+### crew-war: big work, a team, you at both ends
 
 <p align="center">
   <picture>
@@ -189,7 +192,7 @@ to end** yet; reports are welcome.
 ```bash
 mkdir -p /tmp/awr-smoke && echo hello > /tmp/awr-smoke/a.txt
 python3 ~/.claude/skills/dispatch/scripts/run_claude.py \
-    --task ~/Crew-War/examples/smoke/list-files_brief.md \
+    --task ~/Crew-Workflow/examples/smoke/list-files_brief.md \
     --mode read --workdir /tmp/awr-smoke
 ```
 
@@ -254,7 +257,7 @@ skills/
   crew-mission/
     SKILL.md                      sizes, alignment, progress, git, delivery, coordinator
     references/mission-files.md   mission doc and progress file skeletons
-  war-room/
+  crew-war/
     SKILL.md                      roles, plan, build, gates, watchdog, wrap-up
     references/documents.md       war marker, compass, board, user's words, plan, leader brief
     references/build-rules.md     starting point for a batch's build rules

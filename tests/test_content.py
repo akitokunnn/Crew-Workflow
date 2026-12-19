@@ -38,7 +38,7 @@ def frontmatter(text: str) -> dict:
 class TestSkills(unittest.TestCase):
     def test_each_skill_has_valid_frontmatter(self):
         skills = [d for d in SKILLS.iterdir() if d.is_dir()]
-        self.assertEqual(sorted(d.name for d in skills), ["crew-mission", "dispatch", "war-room"])
+        self.assertEqual(sorted(d.name for d in skills), ["crew", "crew-duo", "crew-mission", "crew-solo", "crew-war", "dispatch"])
         for d in skills:
             with self.subTest(skill=d.name):
                 fm = frontmatter((d / "SKILL.md").read_text(encoding="utf-8"))
@@ -58,15 +58,15 @@ class TestSkills(unittest.TestCase):
                 with self.subTest(file=str(path.relative_to(ROOT)), link=target):
                     self.assertTrue((path.parent / target).exists())
 
-    def test_war_room_points_to_dispatch_instead_of_repeating_it(self):
-        text = (SKILLS / "war-room" / "SKILL.md").read_text(encoding="utf-8")
+    def test_crew_war_points_to_dispatch_instead_of_repeating_it(self):
+        text = (SKILLS / "crew-war" / "SKILL.md").read_text(encoding="utf-8")
         self.assertIn("dispatch", text)
         self.assertNotIn("run_codex.py", text)
 
     def test_crew_mission_points_to_the_other_skills_instead_of_repeating_them(self):
         text = (SKILLS / "crew-mission" / "SKILL.md").read_text(encoding="utf-8")
         self.assertIn("dispatch", text)
-        self.assertIn("war-room", text)
+        self.assertIn("crew-war", text)
         self.assertNotIn("run_codex.py", text)
         self.assertNotIn("watchdog.sh", text)
 
@@ -88,8 +88,8 @@ class TestSkills(unittest.TestCase):
         self.assertIn("Do not merge before handing over", mission)
         self.assertIn("Only the user closes a mission", mission)
         self.assertIn("Wrap up once the user approves", mission)
-        war_room = (SKILLS / "war-room" / "SKILL.md").read_text(encoding="utf-8")
-        self.assertIn("Only the user closes a war room", war_room)
+        crew_war = (SKILLS / "crew-war" / "SKILL.md").read_text(encoding="utf-8")
+        self.assertIn("Only the user closes a war room", crew_war)
         for path in [*SKILLS.rglob("*.md"), ROOT / "README.md"]:
             with self.subTest(file=str(path.relative_to(ROOT))):
                 text = path.read_text(encoding="utf-8")
@@ -97,10 +97,10 @@ class TestSkills(unittest.TestCase):
                 self.assertNotIn("Only pushing", text)
 
     def test_war_briefs_start_with_the_war_line(self):
-        war_room = (SKILLS / "war-room" / "SKILL.md").read_text(encoding="utf-8")
-        self.assertIn("`War: <id> <name>`", war_room)
-        self.assertIn("`<YYYYMMDD>-<HHMM>-<slug>`", war_room)
-        self.assertIn("war.md", (SKILLS / "war-room" / "references" / "documents.md").read_text(encoding="utf-8"))
+        crew_war = (SKILLS / "crew-war" / "SKILL.md").read_text(encoding="utf-8")
+        self.assertIn("`War: <id> <name>`", crew_war)
+        self.assertIn("`<YYYYMMDD>-<HHMM>-<slug>`", crew_war)
+        self.assertIn("war.md", (SKILLS / "crew-war" / "references" / "documents.md").read_text(encoding="utf-8"))
         for path in (SKILLS / "dispatch" / "SKILL.md", SKILLS / "dispatch" / "references" / "templates.md"):
             with self.subTest(file=path.name):
                 self.assertIn("`War: <id> <name>`", path.read_text(encoding="utf-8"))

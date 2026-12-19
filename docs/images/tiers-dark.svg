@@ -70,7 +70,7 @@
 <text x="444" y="550" text-anchor="start" font-size="15.5" font-weight="400" fill="#bc8cff">try it and approve it at the end</text>
 <rect x="810" y="84" width="360" height="486" rx="14" fill="#3fb95028" stroke="#3fb950" stroke-width="1.6"/>
 <text x="834" y="124" text-anchor="start" font-size="22" font-weight="700" fill="#3fb950">War room</text>
-<text x="1146" y="124" text-anchor="end" font-size="14" font-weight="600" fill="#9198a1" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">war-room</text>
+<text x="1146" y="124" text-anchor="end" font-size="14" font-weight="600" fill="#9198a1" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">crew-war</text>
 <path d="M830,142 L1150,142" stroke="#3fb950" stroke-opacity="0.35" stroke-width="1.2"/>
 <text x="834" y="168" text-anchor="start" font-size="12.5" font-weight="700" fill="#9198a1">WHEN</text>
 <text x="834" y="192" text-anchor="start" font-size="15.5" font-weight="400" fill="#e6edf3">Several blocks in parallel,</text>

@@ -1,6 +1,6 @@
 ---
 name: crew
-description: The entry point to the crew skills. Read it before handing out any work, to pick how the work gets done (do it yourself, a duo, a crew mission or a crew war) and which means to use (a worker your app starts, a launched CLI, a helper inside your own session, or another standing agent). Also says how to tell a duo from a competition, how to write a brief for an AI and a summary for a human, and when to stop and ask the user. Use whenever you lead work for a user and are about to delegate, or when you are unsure whether to delegate at all (in Chinese: 派活、选方式、要不要派、总览).
+description: The entry point to the crew skills. Read it before handing out any work, to pick how the work gets done (do it yourself, a duo, a crew mission or a crew war) and which means to use (a worker your app starts, a launched CLI, a helper inside your own session, or another standing agent). Also says how to tell a duo from a competition, how to write a brief for an AI and a summary for a human, and when to stop and ask the user. Use at the start of any request bigger than a question or a quick fix (a feature, a fix on its own branch, a redesign or anything else judged by eye, anything that deletes data or spends money), and whenever you are about to delegate or unsure whether to (in Chinese: 派活、选方式、要不要派、总览).
 ---
 
 # Crew: how work gets done
@@ -19,8 +19,9 @@ its own skill; the user's and the project's own rules come first and may set the
 | **Crew war** ([crew-war](../crew-war/SKILL.md)) | Several blocks in parallel, hours to days | Aligns at the start, approves at the end |
 
 Start from the smallest that fits. Most requests are solo; delegating has a cost (a fresh agent
-re-reads everything, and its report is one more thing to read). Inside a mission or a war, each
-stage or block is usually run as a duo.
+re-reads everything, and its report is one more thing to read). Say in a line which way you picked
+and why, then read that way's skill before starting: this page is only the map. Inside a mission or
+a war, each stage or block is usually run as a duo.
 
 **When "good" is judged by eye** (visuals, animation, staging, feel, game content), parallel blocks
 and pass/fail checks make work that runs, not work that looks right. Build the systems underneath
@@ -70,7 +71,8 @@ wrong, start again", compete first.
 
 ## 5. When to stop and ask the user
 
-While aligning, ask whatever you need. Once the work is aligned or obviously small, start without
-asking "may I start?", and stop only for the five cases in the crew-war skill (section 5): agents
-cannot agree in a way that affects the result, something irreversible, spending money, anything
-facing the outside world, reversing a direction the user set.
+While aligning, ask whatever you need; a mission or a war always starts with alignment, even when
+the user says they will only look at the end. Once the work is aligned or obviously small, start
+without asking "may I start?", and stop only for the five cases in the crew-war skill (section 5):
+agents cannot agree in a way that affects the result, something irreversible, spending money,
+anything facing the outside world, reversing a direction the user set.

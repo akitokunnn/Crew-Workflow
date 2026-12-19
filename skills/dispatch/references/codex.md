@@ -70,3 +70,10 @@ naming fails the run still counts; the launcher prints a `WARN:` line.
 Codex records sessions under `CODEX_HOME` (default `~/.codex`), and desktop apps may list them. For
 test or trial runs, point `CODEX_HOME` at a temporary folder that contains only a copy of
 `auth.json`, and delete the folder afterwards.
+
+A temporary `CODEX_HOME` does not hide the skills installed for the user: Codex also loads
+`~/.agents/skills`, and on Windows it finds that home folder through the system, not through `HOME`
+or `USERPROFILE`. When the trial is about a skill, switch the installed copies off in the temporary
+`config.toml` (a `[[skills.config]]` entry with `path = "<install path>/SKILL.md"` and
+`enabled = false` for each), or the run may read the old version; check in the log which copy it
+read.

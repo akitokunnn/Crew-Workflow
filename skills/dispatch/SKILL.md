@@ -251,8 +251,9 @@ if one is open and it is not yours, ask the main session).
   state, config) gets a temporary home or config directory. Copy in only the credential file it
   needs, and delete the copy afterwards.
 - A change that alters how an AI behaves (a prompt, a tool, a workflow, a skill) gets one real run
-  in such an isolated environment after the automated tests: a temporary home and work folder, and
-  the CLI's own config folder pointed somewhere temporary. A cheap model is enough for most runs;
+  in such an isolated environment after the automated tests: a temporary home and work folder (with
+  no `CLAUDE.md` or `AGENTS.md` in any parent folder, since some CLIs load those), and the CLI's own
+  config folder pointed somewhere temporary. A cheap model is enough for most runs;
   use a mid-tier one when the behaviour is hard and a cheap model would only show its own limits.
   Take both from the Real-AI runs item in the settings file (section 0) rather than pinning names. Report the model used, what
   the AI actually did, and where it differed from what you expected.

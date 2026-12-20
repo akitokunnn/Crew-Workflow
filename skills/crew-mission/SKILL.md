@@ -119,14 +119,38 @@ one, the next mission's own session does. When the overlap cannot be avoided, op
   conclusion comes first, in plain words; pictures and before/after screenshots where they show
   more than text; secondary detail after. It always says:
   - what the AI decided for the user;
-  - what was tested and how, with real numbers;
+  - what was tested and how, with real numbers. A score that stands in for quality (a similarity,
+    a "looks right" check) counts only once it ranks known-good samples (the compass's, or ones
+    the user gave) above known-bad ones; otherwise mark it uncalibrated, never write it up like a
+    measurement;
   - where to open it to try it right now (the folder, the build, the command), without git details.
 - **The hand-test list** holds only what the AI could not test itself: feel, everyday use, how a
   new feature fits the user's habits, an AI's behaviour in the user's own setup. Whatever was tested
-  automatically stays off it. Where possible, hand over a build the user can try right away, so the
-  checks happen while they use the new feature. When they test is up to them.
+  automatically stays off it. How much is left for the user depends on the kind of work:
+  - tools and infrastructure: the AI runs it in the real environment, and the user gets one line
+    of result;
+  - real devices and environments: build a test rig once per project (a test build installed next
+    to the real one, a way past set-up steps, an entry that still walks it all from the start, real
+    input recorded once and replayed or injected), and run everything a machine can judge on it;
+    the user tests only how it feels to a person;
+  - taste (a look, a feel, a sound): 2-3 candidates made under the same conditions, next to a
+    reference; anything that can be played gets an entry that opens with a double-click and
+    switches between them and the reference. Picking one is easy; judging a single result is not.
+
+  Where possible, hand over a build the user can try right away, so the checks happen while they
+  use the new feature. When they test is up to them.
 - **Only the user closes a mission.** It is waiting for them until they approve it. If they are not
-  happy they say so in a sentence, and you keep working on the same branch or worktree.
+  happy they say so in a sentence, and you keep working on the same branch or worktree. That is all
+  a verdict asks of them: pass or fail, the one they pick, a sentence. You record which version, logs
+  and screenshots it is about yourself, and never ask them to describe what they saw.
+- **Keep every verdict on taste in the project's taste notes**
+  ([skeleton](../crew-war/references/documents.md)): append it, with the user's words, to the log,
+  which nobody reads day to day; then fold it into the short list, merging alike points and
+  replacing a line when the user changes their mind. Before handing anything over, check it against
+  the short list, ideally through a separate agent that reports back, so the user never has to
+  say the same thing twice; a complaint already on the list means its line was too vague to check,
+  so sharpen it. The compass outranks both the list and your own judgment: when either
+  points against it, stop and ask (it would reverse a direction the user set).
 - **Wrap up once the user approves**, without asking again and without showing them the git steps:
   merge into the branch the user works from, push, delete the mission's branch and worktree, remove
   temporary files and copies (back up anything still useful first). Then tell the user it is done.

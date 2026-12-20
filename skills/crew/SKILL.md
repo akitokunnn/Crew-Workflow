@@ -1,6 +1,6 @@
 ---
 name: crew
-description: The entry point to the crew skills. Read it before handing out any work, to pick how the work gets done (do it yourself, a duo, a crew mission or a crew war) and which means to use (a worker your app starts, a launched CLI, a helper inside your own session, or another standing agent). Also says how to tell a duo from a competition, how to write a brief for an AI and a summary for a human, and when to stop and ask the user. Use at the start of any request bigger than a question or a quick fix (a feature, a fix on its own branch, a redesign or anything else judged by eye, anything that deletes data or spends money), and whenever you are about to delegate or unsure whether to (in Chinese: 派活、选方式、要不要派、总览).
+description: The entry point to the crew skills. Read it before handing out any work, to pick how the work gets done (do it yourself, a duo, a crew mission or a crew war) and which means to use (a worker your app starts, a launched CLI, a helper inside your own session, or another standing agent). Also says how to tell a duo from a competition, how to write a brief for an AI and a summary for a human, and when to stop and ask the user. Use at the start of any request bigger than a question or a quick fix (a feature, a fix on its own branch, a redesign or anything else judged by eye or feel, even handing over a small tweak, anything that deletes data or spends money), and whenever you are about to delegate or unsure whether to (in Chinese: 派活、选方式、要不要派、总览).
 ---
 
 # Crew: how work gets done
@@ -26,8 +26,9 @@ a war, each stage or block is usually run as a duo.
 **When "good" is judged by eye** (visuals, animation, staging, feel, game content), parallel blocks
 and pass/fail checks make work that runs, not work that looks right. Build the systems underneath
 any way that fits, but do the look itself one small slice at a time, each brought to finished
-quality before the next; see "When good is judged by eye" in
-[crew-war](../crew-war/SKILL.md) section 4.
+quality before the next and handed over as candidates to pick from; see "When good is judged by
+eye" in [crew-war](../crew-war/SKILL.md) section 4, and for hand-over and taste notes,
+[crew-mission](../crew-mission/SKILL.md) section 4.
 
 ## 2. Pick the means
 

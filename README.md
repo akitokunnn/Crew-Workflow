@@ -127,9 +127,11 @@ When the checks are done (its own tests, the independent review, a real-AI run i
 changed) it hands the work over as it is, unmerged, with a **report** written for this job: the
 conclusion first, what the AI decided for you, how it was tested, and where to open it to try it
 right now. The hand-test list holds only what the AI could not test itself, ideally with a build
-you can try right away. Only you close a mission: if you are not happy, say so in a sentence and it
-keeps working. Once you approve, it wraps up on its own: merges, pushes, removes the branch or
-worktree and temporary files, and tells you it is done.
+you can try right away; anything judged by taste comes as a few candidates next to a reference, so
+you only pick. Only you close a mission: if you are not happy, say so in a sentence and it keeps
+working, and what you said goes into the project's taste notes so you never say it twice. Once you
+approve, it wraps up on its own: merges, pushes, removes the branch or worktree and temporary files,
+and tells you it is done.
 
 Git stays out of your way. You see three states: in progress, waiting for you to check, done; no
 branch names or commit ids unless you ask. A small job is simpler still: the agent merges and pushes
@@ -287,7 +289,7 @@ skills/
     references/mission-files.md   mission doc (with findings) and progress file skeletons
   crew-war/
     SKILL.md                      roles, plan, build, gates, watchdog, wrap-up
-    references/documents.md       war marker, compass, board, user's words, plan, leader brief
+    references/documents.md       war marker, compass, taste notes, board, user's words, plan, leader brief
     references/build-rules.md     starting point for a batch's build rules
     scripts/watchdog.sh           wakes the lead when nothing moves
   dispatch/

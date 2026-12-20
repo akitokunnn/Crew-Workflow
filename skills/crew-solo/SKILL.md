@@ -1,6 +1,6 @@
 ---
 name: crew-solo
-description: Do the work yourself, in the session the user is talking to, instead of handing it out. Covers what counts as small enough, how to check your own work, and how to report it. Use for questions, lookups, configuration, setting up a machine, and small changes to a file or two; when the user says "just do it", "quick fix" (in Chinese: 直接做、顺手、小事). See the crew skill for the other ways of working.
+description: Do the work yourself, in the session the user is talking to, instead of handing it out. Covers what counts as small enough, how to check your own work, and how to report it. Use for questions, lookups, configuration, setting up a machine, and small changes to a file or two; when the user says "just do it", "quick fix" (in Chinese: 直接做、顺手、小事). Also read it before handing the user anything they judge by eye or feel (a look, a feel, a sound), even a small tweak, and when they say one is wrong ("too small", "floaty", "too loud"). See the crew skill for the other ways of working.
 ---
 
 # Crew solo: just do it
@@ -36,3 +36,8 @@ independent review (a duo), long work on another machine's desktop.
 
 The result and the conclusion, in plain words: what you did, what now works, how you checked it,
 whether anything is left for the user. Not a list of files.
+
+Whatever the user judges by eye or feel goes to them as 2-3 candidates made under the same
+conditions, in one entry that opens with a double-click and switches between them and a reference.
+Look up the project's taste notes (usually
+`docs/taste.md`) before you start, and add what the user says to them (crew-mission, section 4).

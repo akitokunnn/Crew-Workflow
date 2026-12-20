@@ -1,19 +1,48 @@
 # Document skeletons
 
-Where these files live is up to the project. A common layout: the compass in `docs/`, everything for
-one batch in a git-ignored folder such as `<tasks>/<batch>/`.
+Where these files live is up to the project. A common layout: the compass and taste notes in
+`docs/`, everything for one batch in a git-ignored folder such as `<tasks>/<batch>/`.
 
 ## Project compass (`docs/compass.md`, owned by the user)
 
 ```markdown
 # <Project>: compass
 
-## What it is and who it is for
+## What it is, and what it should be like
+## Who it is for
 ## What "good" means here
+(reference samples, known good and known bad, and where to open them; metrics are calibrated
+against them)
+## Not wanted
+## When the AI must ask
+(on top of the five cases in crew-war section 5)
 ## Long-term constraints
 ## How code is written here
 (error-handling stance, testing conventions, what never to touch)
+## Sub-projects
+(a section each, instead of a compass of their own)
 ```
+
+## Taste notes (`docs/taste.md` and `docs/taste-log.md`)
+
+The user's verdicts, below the compass. Two layers, so they cost little context.
+
+`docs/taste-log.md`: append only.
+
+```markdown
+| When | What was shown | Verdict | The user's words |
+|---|---|---|---|
+| <date> | <jump candidates A, B, C> | <picked B / pass / fail> | "<verbatim>" |
+```
+
+`docs/taste.md`: the short list checked before every hand-over, a few dozen lines at most.
+
+```markdown
+# <Project>: taste
+
+- <what the user wants, in words a check can use> (<dates in the log>)
+```
+
 
 ## Core document (top of the plan, one per batch)
 

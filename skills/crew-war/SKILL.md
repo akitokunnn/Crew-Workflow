@@ -45,9 +45,12 @@ tiers and speed.
 
 ## 2. Three documents every working agent starts with
 
-1. **Project compass**: what the project is, who it is for, what "good" means, long-term
-   constraints, how code is written here. Lives in the project's docs, rarely changes, owned by the
-   user. If there is none, draft it from the user's own words and let them correct it.
+1. **Project compass**: the bottom layer everything else sits under. What the project is and what
+   it should be like, who it is for, what "good" means (with known-good and known-bad samples),
+   what is not wanted, when the AI must ask, long-term constraints, how code is written here.
+   Lives in the project's docs; only the user changes it. If there is none, draft it from the
+   existing docs and the user's words; it holds once they have corrected and agreed to it. A doc
+   that already does this job is the compass; a small sub-project gets a section in its parent's.
 2. **Core document** (for this piece of work, at the top of the plan; the same shape as a crew
    mission's mission doc, opened during alignment and kept current):
    - what we are making, in the user's words;
@@ -109,10 +112,13 @@ that looks right, and every agent will optimize for whatever the acceptance chec
   starts. Do not lay placeholders across the whole scope and hope to polish later: the user sees a
   heap of rough parts, and nothing reaches the bar.
 - Each slice starts from a concrete reference (frames from the source, the user's own earlier work)
-  and ends with a side-by-side image or short clip against it. Automated checks only prove that
-  nothing broke; whether it is good is decided by that comparison and the user's eye.
+  and ends with a side-by-side image or short clip against it, handed over as candidates to pick
+  from (crew-mission, section 4). Automated checks prove only that nothing broke; a calibrated
+  metric can rank candidates, but whether it is good is decided by that comparison and the user's
+  eye.
 - The user sees each slice early, while it can still change direction, not only at the end. When the
-  user says a look is bad, stop and re-align on the reference; do not patch around it.
+  user says a look is bad, stop and re-align on the reference; do not patch around it. The lead
+  adds their words to the taste notes.
 - The lead personally looks at every slice's frames before showing the user. AI reviewers judging
   screenshots against a plan pass things a person laughs at.
 

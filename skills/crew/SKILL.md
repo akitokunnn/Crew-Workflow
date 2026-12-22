@@ -14,14 +14,19 @@ its own skill; the user's and the project's own rules come first and may set the
 | Way | When | The user |
 |---|---|---|
 | **Solo** ([crew-solo](../crew-solo/SKILL.md)) | Short work you can do and check yourself, needing no separate branch and no other model | Sees the result |
-| **Duo** ([crew-duo](../crew-duo/SKILL.md)) | One clear piece of work worth a second pair of eyes, or a direction still to choose | Sees the result; you accept and close it |
-| **Crew mission** ([crew-mission](../crew-mission/SKILL.md)) | One job worth writing down, done in stages | Aligns at the start, approves at the end |
+| **Duo** ([crew-duo](../crew-duo/SKILL.md)) | One clear piece of work to hand to another agent, or a direction still to choose | Sees the result; you accept and close it |
+| **Crew mission** ([crew-mission](../crew-mission/SKILL.md)) | One job worth writing down, done in steps; steps that do not need each other run in parallel | Aligns at the start, approves at the end |
 | **Crew war** ([crew-war](../crew-war/SKILL.md)) | Several blocks in parallel, hours to days | Aligns at the start, approves at the end |
 
 Start from the smallest that fits. Most requests are solo; delegating has a cost (a fresh agent
-re-reads everything, and its report is one more thing to read). Say in a line which way you picked
-and why, then read that way's skill before starting: this page is only the map. Inside a mission or
-a war, each stage or block is usually run as a duo.
+re-reads everything, and its report is one more thing to read). Inside a mission or a war, each
+stage or block is usually run as a duo.
+
+**Name the way before any work starts**: tell the user in one line whether this is a solo, a duo, a
+mission or a war, and why (for a duo, also who reviews), then read that way's skill: this page is
+only the map. A plain question or lookup needs no such line. Look at the whole request, not at each
+piece: two pieces where one needs the other's result are one mission with two steps, not two
+separate jobs. If the work changes size on the way, say the new way in the same manner.
 
 **When "good" is judged by eye** (visuals, animation, staging, feel, game content), parallel blocks
 and pass/fail checks make work that runs, not work that looks right. Build the systems underneath
@@ -50,7 +55,8 @@ Recurring checks and reminders are the host's scheduler, not a way of working.
 
 Ask what is wanted: **a thing made right, or a direction chosen**.
 
-- Direction already set: **one makes, one reviews**. Most work.
+- Direction already set: **one makes, one reviews**. Most work. Who reviews, and when nobody needs
+  to: crew-duo, section 1.
 - Direction open: **compete**. Two agents each propose a version; you, the lead, compare them
   (bring in a third judge only if you already lean towards one), then pick or merge, and continue
   as one makes, one reviews. A choice that sets the user's direction goes to the user with your
@@ -66,6 +72,12 @@ wrong, start again", compete first.
   the boundaries (what may and may not be touched), where to deliver, and where the shared record
   is (a mission's doc, a war's board). Do not paste rules the executor already reads (the project's
   own rule files); do paste what it cannot see. The user does not review briefs.
+- **Agents on the same work know about each other.** Unless the user asks for a clean context, every
+  brief says where the shared record is, who else is working and on what, and how to reach them. A
+  finding that changes someone else's work goes into the record and is also sent to them directly:
+  nobody notices a file that changed. Before a long or costly run, an agent reads the record again
+  and notes which findings it used. A reviewer gets this too, but writes down its own judgment of
+  the result before reading the maker's reasons.
 - **The summary is for the user.** Short, plain words, every key step present even if only in a
   few words: what changes, what it affects, what the user must decide or do. Never skip a step to
   make it shorter.

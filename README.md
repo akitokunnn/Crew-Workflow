@@ -80,7 +80,7 @@ one more report to read.
 | Way | Pick it when | What you do |
 |---|---|---|
 | **Solo** | A question, a lookup, configuration, a fix in a file or two: minutes, no separate branch, no second opinion needed | Ask; read the result |
-| **Duo** | One clear piece of delegated work: one agent makes it, another that did not write it reviews it. When the direction is still open, two agents each propose and the lead compares first | Read the result; the lead accepts and closes it. A choice that sets your direction comes to you with a recommendation |
+| **Duo** | One clear piece of delegated work: one agent makes it, and the lead or a separate agent reviews it; low-risk work can skip the review. When the direction is still open, two agents each propose and the lead compares first | Read the result; the lead accepts and closes it. A choice that sets your direction comes to you with a recommendation |
 | **Crew mission** | One job worth writing down, done in stages: a feature, a stubborn bug, reworking one module | Align at the start; try it and approve it at the end |
 | **Crew war** | Several blocks that need their own leaders and run in parallel for hours or days | The same; in between, asked only in five cases |
 
@@ -105,9 +105,10 @@ says so.
 
 ### crew-duo: one makes, one reviews
 
-The test for which kind: if getting it wrong means "fix it", one agent makes and a second, ideally
-a different model, reviews read-only for real problems; the maker fixes, a re-review checks only
-those. If it means "the whole road was wrong", two agents first each propose a version and the lead
+The test for which kind: if getting it wrong means "fix it", one agent makes and someone who did not
+make it reviews read-only for real problems; the maker fixes, a re-review checks only those. The
+reviewer is the lead by default; a separate agent when the result is a matter of judgment or a
+mistake is costly; nobody when it is low-risk and plainly right or wrong. If it means "the whole road was wrong", two agents first each propose a version and the lead
 compares them, then it continues as one makes, one reviews. The lead re-runs the result itself
 before closing it.
 
@@ -120,7 +121,8 @@ describe the goal the same way, and starts when you agree.
 
 Then it runs straight through. A **progress file** records when each stage finished and what it
 produced, and the mission doc keeps a **findings** section (confirmed, hypothesis, tried and how it
-came out) that every brief points to. Each stage runs as a duo: through the app's own workers if the
+came out) that every brief points to. Steps that do not need each other run in parallel, and agents
+on the same work know who else is working and on what. Each stage runs as a duo: through the app's own workers if the
 app you use has them, otherwise through `dispatch`. The session re-runs everything itself.
 
 When the checks are done (its own tests, the independent review, a real-AI run if AI behaviour

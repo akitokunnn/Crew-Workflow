@@ -63,8 +63,11 @@ code is.
 - **Keep a progress file**: the stages planned at the start, and for each finished stage the time it
   finished and what it produced (a commit, a file, a screenshot). Anyone opening it sees at once
   where the work stands.
+- **Run steps in parallel when neither needs the other's result**; a step that needs one waits for
+  it. Preparation (downloads, setup, gathering material) can start early, but the main run waits.
+  When a step finishes, pass its result to every step it affects before closing it.
 - **Hand out work by its kind** (crew skill, section 2), and run each stage as a duo (crew-duo
-  skill): one makes, one reviews; when a stage has to choose a direction, compete first. If the app you are running in has its
+  skill); when a stage has to choose a direction, compete first. If the app you are running in has its
   own way to start workers or sub-sessions, prefer it, so the work stays visible where the user
   already looks; the dispatch launchers are for working with the coding CLIs directly. Either way,
   every brief points to the mission doc (vision and findings) instead of retelling it, and acceptance is your

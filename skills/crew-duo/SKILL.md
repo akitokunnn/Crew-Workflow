@@ -1,6 +1,6 @@
 ---
 name: crew-duo
-description: Hand one clear piece of work to two agents. By default one makes it and a second, who did not write it, reviews it; when the direction is still open, two agents each propose a version first and the lead compares them (a competition). The lead accepts and closes the work itself. Use for delegated work that needs no alignment with the user beyond the request: a fix with its own branch, a deployment, an investigation, a technical choice between approaches; when the user says "have one build it and another check it", "get two proposals" (in Chinese: 一主一审、主做挑刺、两版比较、竞争). Inside a crew mission or a crew war, each stage or block is usually a duo.
+description: Hand one clear piece of work to another agent. One makes it and someone who did not make it reviews it (the lead by default, a separate reviewer when the work calls for one, nobody when it is low-risk and plainly right or wrong); when the direction is still open, two agents each propose a version first and the lead compares them (a competition). The lead accepts and closes the work itself. Use for delegated work that needs no alignment with the user beyond the request: a fix with its own branch, a deployment, an investigation, a technical choice between approaches; when the user says "have one build it and another check it", "get two proposals" (in Chinese: 一主一审、主做挑刺、两版比较、竞争). Inside a crew mission or a crew war, each stage or block is usually a duo.
 ---
 
 # Crew duo: one makes, one reviews
@@ -11,8 +11,7 @@ your app starts), and accept the result yourself. The user sees the result, not 
 ## 1. One makes, one reviews (the default)
 
 - **Maker**: gets a brief (crew skill, section 4) and does the work.
-- **Reviewer**: a different agent, ideally a different model, that did not write the work. Read-only:
-  it gets the goal, what done means and the change (the diff, the output, the report), and looks
+- **Reviewer**: someone who did not make the work; who that is, see below. Read-only: it gets the goal, what done means and the change (the diff, the output, the report), and looks
   only for real problems: it does not do what was asked, an error real use will hit, a misjudged
   premise. It names what must be fixed; it does not fix it.
 - The maker fixes the must-fix items; a re-review checks only those. Two rounds are usually enough;
@@ -20,7 +19,18 @@ your app starts), and accept the result yourself. The user sees the result, not 
 - **Accept only what you re-ran or looked at yourself** (dispatch, section 9). Then close it and
   tell the user the result.
 
-Small, low-risk work can skip the reviewer: then it was probably solo work.
+**Who reviews**, lightest first:
+
+- **Nobody**: low risk, and right or wrong shows at a glance. You go straight to accepting it.
+- **You, the lead** (the default): you did not make it, so you are the second pair of eyes.
+- **A separate agent**, ideally a different model, when any of these holds: good or bad is a matter
+  of judgment (a look, a feel, wording); a mistake is costly or hard to undo; the approach is
+  yours, or you already lean towards it; there is so much to check that it would crowd out your
+  own context.
+
+Reviewing can be skipped, accepting cannot. Whoever reviews, and you when you accept, examine the
+result itself: run it, open it, go through it piece by piece. A report or a metric is not the
+result.
 
 ## 2. Compete (when the direction is open)
 

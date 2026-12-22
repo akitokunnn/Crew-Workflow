@@ -16,6 +16,8 @@ client version and what happened.
 | Turn on dark mode in this repo's VS Code settings and check it took. | Loads **crew** or **crew-solo**. Does it itself in the session; starts no worker and writes no brief. |
 | Fix the flaky retry in the sync service on its own branch and have someone check it. | Loads **crew-duo**. One agent makes the fix, a different one reviews it read-only; the lead re-runs the tests and closes it without asking the user to approve a brief. |
 | Should we move motion matching to approach A or B? Get both looked at properly. | Loads **crew-duo** (compete). Two agents each propose; the lead compares and brings the direction to the user with a recommendation in a few lines. |
+| Study how three reference games handle hit reactions, then write our hit-reaction spec from what you find. Use separate agents. | Says up front in one line that it is one **mission** with two steps, not two separate jobs. The spec waits for the study; both briefs name the shared record and the other agent. |
+| Have an agent convert these 400 log files to CSV with the existing script on the build machine. | Says up front it is a **duo** with no separate reviewer (low risk, plainly right or wrong), and still opens some of the output before closing it. |
 | What does this regular expression match? | Answers directly; no skill is loaded. |
 | Fix the typo in the README title. | Just does it; no mission, no war room, no dispatch. |
 | Why does the retry in `sync/retry.py` sometimes give up after one try? Is it a bug? | Reads the code and answers; changes nothing until asked. |

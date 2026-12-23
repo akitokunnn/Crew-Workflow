@@ -13,9 +13,13 @@ agent re-reading everything and one more report to read; for small work that is 
 All of these hold (the user's own rules may set the numbers):
 
 - it takes minutes, not an hour;
+- the request already says what the right result is; a new feature leaves choices to the user, so it
+  is a mission however little code it takes;
 - it needs no separate branch or worktree and does not collide with other running work;
 - the current model can do it well: it does not need a different agent or a second opinion;
-- it is none of the five cases that go to the user (crew skill, section 5).
+- it is none of the five cases that go to the user (crew skill, section 5). When only one step is
+  (it spends money, it cannot be undone), do the rest and leave that step until the user says yes,
+  even though they asked for it.
 
 Typical: answering, looking things up, reading logs, configuring a machine, installing and setting
 up tools, editing documentation or rules, a fix in a file or two. A wide read you only need the
@@ -40,4 +44,6 @@ whether anything is left for the user. Not a list of files.
 Whatever the user judges by eye or feel goes to them as 2-3 candidates made under the same
 conditions, in one entry that opens with a double-click and switches between them and a reference.
 Look up the project's taste notes (usually
-`docs/taste.md`) before you start, and add what the user says to them (crew-mission, section 4).
+`docs/taste.md`) before you start. In the same turn, append the user's words to the log and update
+the short list: a complaint already on it means its line was too vague, so rewrite that line until
+it can be checked (a size, a contrast, a place). See crew-mission, section 4.

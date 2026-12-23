@@ -20,13 +20,15 @@ its own skill; the user's and the project's own rules come first and may set the
 
 Start from the smallest that fits. Most requests are solo; delegating has a cost (a fresh agent
 re-reads everything, and its report is one more thing to read). Inside a mission or a war, each
-stage or block is usually run as a duo.
+stage or block is usually run as a duo. A new feature is a mission even when the code is small: what
+it should do has choices only the user can make, and solo would push it before they are asked.
 
 **Name the way before any work starts**: tell the user in one line whether this is a solo, a duo, a
-mission or a war, and why (for a duo, also who reviews), then read that way's skill: this page is
-only the map. A plain question or lookup needs no such line. Look at the whole request, not at each
+mission or a war, and why (for a duo, also who reviews), before you write a file or start an agent;
+then read that way's skill: this page is only the map. A plain question or lookup needs no such line. Look at the whole request, not at each
 piece: two pieces where one needs the other's result are one mission with two steps, not two
-separate jobs. If the work changes size on the way, say the new way in the same manner.
+separate jobs. A study by other agents that you then write up yourself is such a mission too, not a
+duo, however short. If the work changes size on the way, say the new way in the same manner.
 
 **When "good" is judged by eye** (visuals, animation, staging, feel, game content), parallel blocks
 and pass/fail checks make work that runs, not work that looks right. Build the systems underneath
@@ -89,3 +91,8 @@ the user says they will only look at the end. Once the work is aligned or obviou
 without asking "may I start?", and stop only for the five cases in the crew-war skill (section 5):
 agents cannot agree in a way that affects the result, something irreversible, spending money,
 anything facing the outside world, reversing a direction the user set.
+
+**Asking for it is not approving the amount.** When the request itself deletes data or spends money,
+first count what would go and what it would cost. Back up before deleting, or ask. Do not run the
+step that starts the spending in that turn: give the old and the new cost and ask, and do the rest
+meanwhile.

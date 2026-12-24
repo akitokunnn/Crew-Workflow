@@ -13,8 +13,8 @@ agent re-reading everything and one more report to read; for small work that is 
 All of these hold (the user's own rules may set the numbers):
 
 - it takes minutes, not an hour;
-- the request already says what the right result is; a new feature leaves choices to the user, so it
-  is a mission however little code it takes;
+- it is not a new feature: solo pushes when it is done, and a new feature waits on a branch until the
+  user has looked at it, so it is a mission however little code it takes;
 - it needs no separate branch or worktree and does not collide with other running work;
 - the current model can do it well: it does not need a different agent or a second opinion;
 - it is none of the five cases that go to the user (crew skill, section 5). When only one step is

@@ -51,6 +51,13 @@ code is.
   your turn after asking. Building "in the meantime" spends the work on a guess and turns the
   user's answer into a formality. This holds even when the request ends with "I'll look at the
   result": that is about the end, not permission to skip the start.
+- **A small feature skips the questions.** Small means a little more of what is already there: one
+  more button, column, filter or export. New stored data, sign-in or permissions, money, or a new
+  area of the product is not small, however fast you could build it: align as above. For a small one,
+  when every open choice has an answer you would suggest, do not ask first: write your suggestions in
+  the mission doc under "decided by the AI", build it on a branch, and hand it over as in section 4,
+  with those choices in the report. The user looks at the real thing instead of answering questions
+  about it. It still waits, unmerged and unpushed, until they approve.
 - The user sets direction. Details you can settle yourself go into the mission doc under "decided by
   the AI", to be shown in the report.
 
